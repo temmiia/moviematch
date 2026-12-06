@@ -31,6 +31,7 @@ import {
 import { toast } from 'sonner';
 
 import { swipesApi } from '@/lib/swipes-api';
+import { SaveMovieButton } from '@/components/movies/save-movie-button';
 import { useAuthStore } from '@/stores/auth-store';
 import { SwipeCard } from '@/components/swipes/swipe-card';
 import { SwipeActions } from '@/components/swipes/swipe-actions';
@@ -420,7 +421,12 @@ export default function SwipePage() {
           </div>
 
           {currentMovie && (
-            <div className="mt-4 text-center">
+                        <div className="mt-4 flex flex-col items-center gap-4">
+              <SaveMovieButton
+                tmdbId={currentMovie.tmdbId}
+                type={currentMovie.mediaType}
+                title={currentMovie.title}
+              />
               <Link
                 href={`/movies/${currentMovie.mediaType}/${currentMovie.tmdbId}`}
                 className="text-sm text-violet-400 hover:text-violet-300"

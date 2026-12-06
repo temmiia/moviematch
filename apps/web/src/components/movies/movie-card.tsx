@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { SaveMovieButton } from './save-movie-button';
 import { Film, Star, ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { MovieCard as Movie } from '@/types/api';
@@ -13,7 +14,7 @@ export function MovieCard({
   return (
     <motion.article
       whileHover={{ y: -4 }}
-      className="group min-w-0"
+      className="group relative min-w-0"
     >
       <Link
         href={`/movies/${movie.mediaType}/${movie.tmdbId}`}
@@ -62,6 +63,14 @@ export function MovieCard({
           </span>
         </div>
       </Link>
+          <div className="absolute left-2 top-2 z-10">
+        <SaveMovieButton
+          tmdbId={movie.tmdbId}
+          type={movie.mediaType}
+          title={movie.title}
+          compact
+        />
+      </div>
     </motion.article>
   );
 }

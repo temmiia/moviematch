@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 
 import { moviesApi } from '@/lib/movies-api';
+import { SaveMovieButton } from '@/components/movies/save-movie-button';
 
 function MovieDetailsContent() {
   const params = useParams<{
@@ -155,6 +156,14 @@ function MovieDetailsContent() {
               <p className="max-w-3xl leading-relaxed text-zinc-400">
                 {movie.overview || 'No overview available.'}
               </p>
+
+                            <div className="mt-8">
+                <SaveMovieButton
+                  tmdbId={movie.tmdbId}
+                  type={movie.mediaType}
+                  title={movie.title}
+                />
+              </div>
 
               <div className="mt-8 flex flex-wrap gap-4">
                 <span className="rounded-lg bg-white/5 px-4 py-2 text-sm text-zinc-400">
