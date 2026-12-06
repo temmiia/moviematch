@@ -1,0 +1,14 @@
+﻿node_modules/
+.next/
+dist/
+.turbo/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+/apps/api/src/generated/prisma/
