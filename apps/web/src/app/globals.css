@@ -239,3 +239,34 @@ button:disabled {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* MovieMatch Premium Scrollbar */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #59417c transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #59417c;
+  border: none;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
