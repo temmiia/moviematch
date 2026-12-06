@@ -1,3 +1,5 @@
+import { TmdbAttribution } from '@/components/shared/tmdb-attribution';
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { AuthGuard } from '@/components/auth/auth-guard';
 import {
@@ -5,6 +7,13 @@ import {
   MobileNavigation,
 } from '@/components/layout/sidebar';
 import { Logo } from '@/components/shared/logo';
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function DashboardLayout({
   children,
@@ -20,8 +29,12 @@ export default function DashboardLayout({
           <Logo />
         </header>
 
-        <main className="min-h-screen pb-24 lg:ml-64 lg:pb-10">
-          {children}
+        <main className="dashboard-content min-h-screen lg:ml-64">
+                    {children}
+
+          <footer className="mx-5 mt-10 border-t border-white/5 px-2 py-6 sm:mx-8">
+            <TmdbAttribution />
+          </footer>
         </main>
 
         <MobileNavigation />

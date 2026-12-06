@@ -123,7 +123,7 @@ export function MobileNavigation() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 flex justify-around border-t border-white/10 bg-zinc-950/95 px-2 py-3 backdrop-blur-xl lg:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-50 flex justify-around border-t border-white/10 bg-zinc-950/95 safe-bottom px-2 pt-3 backdrop-blur-xl lg:hidden">
       {navigation.map((item) => {
         const active = pathname.startsWith(item.href);
 

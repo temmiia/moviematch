@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { TmdbAttribution } from '@/components/shared/tmdb-attribution';
 import { motion } from 'motion/react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -317,10 +318,7 @@ export default function Home() {
       <footer className="border-t border-white/5">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
           <Logo />
-          <p className="text-xs text-zinc-500">
-            This product uses the TMDB API but is not
-            endorsed or certified by TMDB.
-          </p>
+          <TmdbAttribution />
           <p className="text-xs text-zinc-500">
             MovieMatch 2026
           </p>

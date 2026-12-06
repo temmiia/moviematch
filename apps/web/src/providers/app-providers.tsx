@@ -10,6 +10,7 @@ import {
 } from '@tanstack/react-query';
 
 import { ThemeProvider } from 'next-themes';
+import { MotionConfig } from 'motion/react';
 import { Toaster } from 'sonner';
 
 import { refreshSession } from '@/lib/api-client';
@@ -63,7 +64,7 @@ export function AppProviders({
     >
       <QueryClientProvider client={queryClient}>
         <AuthInitializer />
-        {children}
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
         <Toaster
           position="top-right"
           richColors
