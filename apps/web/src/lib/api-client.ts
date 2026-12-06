@@ -111,10 +111,7 @@ export async function api<T>(
     const currentToken =
       useAuthStore.getState().accessToken;
 
-    if (
-      currentToken &&
-      currentToken !== token
-    ) {
+    if (currentToken && currentToken !== token) {
       return api<T>(path, {
         ...options,
         retry: false,

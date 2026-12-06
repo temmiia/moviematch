@@ -8,7 +8,6 @@ interface AuthState {
 
   setSession: (session: AuthResponse) => void;
   clearSession: () => void;
-  setInitialized: (value: boolean) => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -29,7 +28,4 @@ export const useAuthStore = create<AuthState>((set) => ({
       accessToken: null,
       initialized: true,
     }),
-
-  setInitialized: (value) =>
-    set({ initialized: value }),
 }));

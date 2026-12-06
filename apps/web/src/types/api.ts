@@ -21,6 +21,11 @@ export interface AuthResponse {
   accessToken: string;
 }
 
+export interface Genre {
+  id: number;
+  name: string;
+}
+
 export interface MovieCard {
   tmdbId: number;
   mediaType: MediaType;
@@ -45,11 +50,6 @@ export interface MovieDetails extends MovieCard {
   seasons: number | null;
   tagline: string;
   status: string;
-}
-
-export interface Genre {
-  id: number;
-  name: string;
 }
 
 export interface MoviePage {

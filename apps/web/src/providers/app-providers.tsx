@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+
 import {
   QueryClient,
   QueryClientProvider,
+  useQueryClient,
 } from '@tanstack/react-query';
+
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from 'sonner';
 
@@ -13,11 +16,23 @@ import { refreshSession } from '@/lib/api-client';
 import { useAuthStore } from '@/stores/auth-store';
 
 function AuthInitializer() {
+  const queryClient = useQueryClient();
+
   useEffect(() => {
+    const unsubscribe = useAuthStore.subscribe(
+      (state, previous) => {
+        if (state.user?.id !== previous.user?.id) {
+          queryClient.clear();
+        }
+      },
+    );
+
     if (!useAuthStore.getState().initialized) {
       void refreshSession();
     }
-  }, []);
+
+    return unsubscribe;
+  }, [queryClient]);
 
   return null;
 }
