@@ -8,48 +8,24 @@ import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
   Play,
-  Heart,
-  Users,
+
+
   Sparkles,
-  Bookmark,
+
   Film,
   Star,
   Clapperboard,
   RefreshCw,
 } from 'lucide-react';
 
+import { FeaturesSection } from '@/components/shared/features-section';
 import { Navbar } from '@/components/layout/navbar';
 import { Logo } from '@/components/shared/logo';
 import { api } from '@/lib/api-client';
 import { useAuthStore } from '@/stores/auth-store';
 import type { MoviePage } from '@/types/api';
 
-const features = [
-  {
-    icon: Heart,
-    title: 'Swipe your favorites',
-    description:
-      'Discover new movies with intuitive like, dislike and skip gestures.',
-  },
-  {
-    icon: Users,
-    title: 'Watch together',
-    description:
-      'Create a private room and invite your friends using a simple code.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Find your match',
-    description:
-      'Get an instant match when everyone likes the same movie.',
-  },
-  {
-    icon: Bookmark,
-    title: 'Build your watchlist',
-    description:
-      'Save movies for later and keep track of everything you have watched.',
-  },
-];
+
 
 export default function Home() {
   const user = useAuthStore((state) => state.user);
@@ -223,43 +199,7 @@ export default function Home() {
           )}
         </section>
 
-        <section
-          id="features"
-          className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24 sm:px-8"
-        >
-          <div className="mx-auto mb-12 max-w-xl text-center">
-            <p className="mb-3 text-sm font-semibold text-violet-400">
-              BUILT FOR MOVIE LOVERS
-            </p>
-            <h2 className="text-4xl font-bold tracking-tight">
-              Movie nights, reinvented.
-            </h2>
-            <p className="mt-4 text-zinc-400">
-              Everything you need to make choosing a movie
-              as enjoyable as watching one.
-            </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((feature) => (
-              <motion.div
-                key={feature.title}
-                whileHover={{ y: -5 }}
-                className="rounded-2xl border border-white/5 bg-zinc-900/70 p-6 transition hover:border-violet-500/30"
-              >
-                <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-violet-500/10 text-violet-400">
-                  <feature.icon className="size-6" />
-                </div>
-                <h3 className="text-lg font-bold">
-                  {feature.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                  {feature.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        <FeaturesSection />
 
         <section
           id="how-it-works"
