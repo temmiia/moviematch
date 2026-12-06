@@ -21,7 +21,7 @@ const navigation = [
   { href: '/discover', label: 'Discover', icon: Compass, ready: true },
   { href: '/swipe', label: 'Swipe', icon: Layers, ready: true },
   { href: '/watchlist', label: 'Watchlist', icon: Bookmark, ready: true },
-  { href: '/rooms', label: 'Rooms', icon: Users, ready: false },
+  { href: '/rooms', label: 'Rooms', icon: Users, ready: true },
   { href: '/profile', label: 'Profile', icon: BarChart3, ready: false },
 ];
 
