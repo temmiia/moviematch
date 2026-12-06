@@ -12,6 +12,7 @@ describe('SessionCleanupService', () => {
   const deleteMany = vi.fn();
 
   let service: SessionCleanupService;
+  let errorSpy: ReturnType<typeof vi.spyOn>;
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -21,7 +22,7 @@ describe('SessionCleanupService', () => {
 
     vi.spyOn(Logger.prototype, 'log').mockImplementation(() => {});
 
-    vi.spyOn(Logger.prototype, 'error').mockImplementation(() => {});
+    errorSpy = vi.spyOn(Logger.prototype, 'error').mockImplementation(() => {});
 
     const prisma = {
       refreshToken: {
@@ -68,6 +69,6 @@ describe('SessionCleanupService', () => {
 
     await expect(service.cleanupExpiredSessions()).resolves.toBeUndefined();
 
-    expect(Logger.prototype.error).toHaveBeenCalled();
+    expect(errorSpy).toHaveBeenCalled();
   });
 });

@@ -3,7 +3,22 @@ export function validateEnvironment(
 ): Record<string, unknown> {
   const errors: string[] = [];
 
-  const nodeEnv = String(config.NODE_ENV ?? 'development');
+  function optionalString(key: string, fallback: string): string {
+    const value = config[key];
+
+    if (value === undefined || value === null) {
+      return fallback;
+    }
+
+    if (typeof value !== 'string' || value.trim().length === 0) {
+      errors.push(`${key} must be a non-empty string`);
+      return fallback;
+    }
+
+    return value;
+  }
+
+  const nodeEnv = optionalString('NODE_ENV', 'development');
 
   const isProduction = nodeEnv === 'production';
 
@@ -63,13 +78,13 @@ export function validateEnvironment(
 
   const redisUrl = isProduction
     ? requiredString('REDIS_URL')
-    : String(config.REDIS_URL ?? 'redis://localhost:6379');
+    : optionalString('REDIS_URL', 'redis://localhost:6379');
 
   validateUrl('REDIS_URL', redisUrl, ['redis:', 'rediss:']);
 
   const frontendUrl = isProduction
     ? requiredString('FRONTEND_URL')
-    : String(config.FRONTEND_URL ?? 'http://localhost:3000');
+    : optionalString('FRONTEND_URL', 'http://localhost:3000');
 
   const frontend = validateUrl('FRONTEND_URL', frontendUrl, [
     'http:',
