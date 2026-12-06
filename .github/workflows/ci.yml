@@ -1,0 +1,79 @@
+name: MovieMatch CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, Test and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    env:
+      CI: true
+      NEXT_TELEMETRY_DISABLED: 1
+
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/moviematch
+      REDIS_URL: redis://localhost:6379
+      FRONTEND_URL: http://localhost:3000
+      JWT_SECRET: ci-only-placeholder-secret-not-for-production
+      TMDB_ACCESS_TOKEN: ci-test-token
+
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api
+      NEXT_PUBLIC_WS_URL: http://localhost:4000
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      - name: Install pnpm
+        run: npm install -g pnpm@12.26.0
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm --filter api db:generate
+
+      - name: Backend lint
+        run: pnpm --filter api lint
+
+      - name: Frontend lint
+        run: pnpm --filter web lint
+
+      - name: Backend unit tests and coverage
+        run: pnpm --filter api exec vitest run --coverage
+
+      - name: Backend production build
+        run: pnpm --filter api build
+
+      - name: Frontend production build
+        run: pnpm --filter web build
+
+      - name: Frontend type check
+        run: pnpm --filter web exec tsc --noEmit
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: apps/api/coverage/
+          retention-days: 14
+          if-no-files-found: warn

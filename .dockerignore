@@ -1,0 +1,16 @@
+.git
+.github
+**/node_modules
+**/.next
+**/dist
+**/coverage
+**/.turbo
+**/.env
+**/.env.*
+**/*.log
+**/*.tsbuildinfo
+**/playwright-report
+**/test-results
+**/generated/prisma
+docs
+README.md

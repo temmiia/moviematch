@@ -6,6 +6,8 @@
 
 ### Less scrolling. More watching.
 
+[![MovieMatch CI](https://github.com/temmiia/moviematch/actions/workflows/ci.yml/badge.svg)](https://github.com/temmiia/moviematch/actions/workflows/ci.yml)
+
 A full-stack social movie discovery and real-time group matchmaking platform.
 
 Discover movies, swipe your favorites, and find the perfect movie to watch with friends.
