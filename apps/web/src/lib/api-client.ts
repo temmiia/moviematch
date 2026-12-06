@@ -1,9 +1,13 @@
 import { useAuthStore } from '@/stores/auth-store';
 import type { AuthResponse } from '@/types/api';
 
-const BASE_URL =
+import { withAuthLock } from './auth-sync';
+import { fetchWithTimeout } from './http-client';
+
+const BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL ??
-  'http://localhost:4000/api';
+  'http://localhost:4000/api'
+).replace(/\/+$/, '');
 
 export class ApiError extends Error {
   constructor(
@@ -27,9 +31,18 @@ async function parseResponse<T>(
       ? data.message.join(', ')
       : data?.message;
 
+    const fallback =
+      response.status === 429
+        ? 'Too many requests. Please try again later.'
+        : response.status >= 500
+          ? 'The server is temporarily unavailable.'
+          : `HTTP ${response.status}`;
+
     throw new ApiError(
       response.status,
-      message || `HTTP ${response.status}`,
+      response.status >= 500
+        ? fallback
+        : message || fallback,
     );
   }
 
@@ -37,7 +50,13 @@ async function parseResponse<T>(
     return undefined as T;
   }
 
-  return response.json() as Promise<T>;
+  const text = await response.text();
+
+  if (!text) {
+    return undefined as T;
+  }
+
+  return JSON.parse(text) as T;
 }
 
 export function refreshSession(): Promise<boolean> {
@@ -45,9 +64,11 @@ export function refreshSession(): Promise<boolean> {
     return refreshPromise;
   }
 
-  refreshPromise = (async () => {
+  refreshPromise = withAuthLock(async () => {
+    const previous = useAuthStore.getState();
+
     try {
-      const response = await fetch(
+      const response = await fetchWithTimeout(
         `${BASE_URL}/auth/refresh`,
         {
           method: 'POST',
@@ -59,14 +80,36 @@ export function refreshSession(): Promise<boolean> {
       const session =
         await parseResponse<AuthResponse>(response);
 
+      if (
+        useAuthStore.getState().accessToken !==
+        previous.accessToken
+      ) {
+        return !!useAuthStore.getState().accessToken;
+      }
+
       useAuthStore.getState().setSession(session);
 
       return true;
-    } catch {
-      useAuthStore.getState().clearSession();
-      return false;
+    } catch (error) {
+      if (
+        useAuthStore.getState().accessToken !==
+        previous.accessToken
+      ) {
+        return !!useAuthStore.getState().accessToken;
+      }
+
+      if (
+        error instanceof ApiError &&
+        error.status === 401
+      ) {
+        useAuthStore.getState().clearSession();
+
+        return false;
+      }
+
+      throw error;
     }
-  })().finally(() => {
+  }).finally(() => {
     refreshPromise = null;
   });
 
@@ -90,28 +133,42 @@ export async function api<T>(
 
   const headers = new Headers(request.headers);
 
-  if (request.body && !headers.has('Content-Type')) {
+  if (
+    request.body &&
+    !headers.has('Content-Type') &&
+    !(request.body instanceof FormData)
+  ) {
     headers.set('Content-Type', 'application/json');
   }
 
   const token = useAuthStore.getState().accessToken;
+  const userId = useAuthStore.getState().user?.id;
 
   if (auth && token) {
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const response = await fetch(`${BASE_URL}${path}`, {
-    ...request,
-    headers,
-    credentials: 'include',
-    cache: 'no-store',
-  });
+  const response = await fetchWithTimeout(
+    `${BASE_URL}${path}`,
+    {
+      ...request,
+      headers,
+      credentials: 'include',
+      cache: 'no-store',
+    },
+  );
 
   if (response.status === 401 && auth && retry) {
-    const currentToken =
-      useAuthStore.getState().accessToken;
+    const current = useAuthStore.getState();
 
-    if (currentToken && currentToken !== token) {
+    if (userId && current.user?.id !== userId) {
+      throw new ApiError(401, 'Your session has changed.');
+    }
+
+    if (
+      current.accessToken &&
+      current.accessToken !== token
+    ) {
       return api<T>(path, {
         ...options,
         retry: false,
@@ -121,6 +178,13 @@ export async function api<T>(
     const refreshed = await refreshSession();
 
     if (refreshed) {
+      if (
+        userId &&
+        useAuthStore.getState().user?.id !== userId
+      ) {
+        throw new ApiError(401, 'Your session has changed.');
+      }
+
       return api<T>(path, {
         ...options,
         retry: false,

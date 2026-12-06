@@ -2,9 +2,17 @@
 
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
+
 import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+
+import {
+  WifiOff,
+  RefreshCw,
+} from 'lucide-react';
+
+import { refreshSession } from '@/lib/api-client';
 import { useAuthStore } from '@/stores/auth-store';
+import { LoadingScreen } from '@/components/shared/loading-screen';
 
 export function AuthGuard({
   children,
@@ -12,9 +20,17 @@ export function AuthGuard({
   children: ReactNode;
 }) {
   const router = useRouter();
-  const user = useAuthStore((state) => state.user);
+
+  const user = useAuthStore(
+    (state) => state.user,
+  );
+
   const initialized = useAuthStore(
     (state) => state.initialized,
+  );
+
+  const initializationError = useAuthStore(
+    (state) => state.initializationError,
   );
 
   useEffect(() => {
@@ -23,12 +39,48 @@ export function AuthGuard({
     }
   }, [initialized, user, router]);
 
-  if (!initialized || !user) {
+  async function reconnect() {
+    useAuthStore.getState()
+      .setInitializationError(false);
+
+    try {
+      await refreshSession();
+    } catch {
+      useAuthStore.getState()
+        .setInitializationError(true);
+    }
+  }
+
+  if (!initialized && initializationError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-950">
-        <Loader2 className="size-8 animate-spin text-violet-500" />
-      </div>
+      <main className="flex min-h-dvh flex-col items-center justify-center bg-zinc-950 px-6 text-center text-white">
+        <div className="mb-6 flex size-20 items-center justify-center rounded-3xl bg-amber-500/10">
+          <WifiOff className="size-9 text-amber-400" />
+        </div>
+
+        <h1 className="text-2xl font-bold">
+          Connection interrupted
+        </h1>
+
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
+          We could not restore your session.
+          Check your connection and try again.
+        </p>
+
+        <button
+          type="button"
+          onClick={() => void reconnect()}
+          className="mt-7 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold hover:bg-violet-500"
+        >
+          <RefreshCw className="size-4" />
+          Reconnect
+        </button>
+      </main>
     );
+  }
+
+  if (!initialized || !user) {
+    return <LoadingScreen fullScreen />;
   }
 
   return children;

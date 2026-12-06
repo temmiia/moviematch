@@ -78,7 +78,7 @@ export function useRoomSocket(
       setConnection(null);
 
       if (reason === 'io server disconnect') {
-        void refreshSession();
+        void refreshSession().catch(() => { /* REST polling remains available */ });
       }
     });
 
@@ -88,7 +88,7 @@ export function useRoomSocket(
       setConnection(null);
 
       if (error.message === 'Unauthorized') {
-        void refreshSession();
+        void refreshSession().catch(() => { /* REST polling remains available */ });
       }
     });
 
