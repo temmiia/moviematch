@@ -1,3 +1,4 @@
+import { WatchlistModule } from './watchlist/watchlist.module.js';
 import { SwipesModule } from './swipes/swipes.module.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
@@ -20,6 +21,7 @@ import { MoviesModule } from './movies/movies.module.js';
     RedisModule,
     MoviesModule,
     SwipesModule,
+    WatchlistModule,
   ],
   controllers: [AppController],
   providers: [AppService],
