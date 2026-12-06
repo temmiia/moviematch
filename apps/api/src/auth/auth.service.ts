@@ -51,9 +51,7 @@ export class AuthService {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002'
       ) {
-        throw new ConflictException(
-          'Email or username already exists',
-        );
+        throw new ConflictException('Email or username already exists');
       }
 
       throw error;
@@ -69,10 +67,7 @@ export class AuthService {
       throw new UnauthorizedException('Invalid credentials');
     }
 
-    const valid = await argon2.verify(
-      user.passwordHash,
-      dto.password,
-    );
+    const valid = await argon2.verify(user.passwordHash, dto.password);
 
     if (!valid) {
       throw new UnauthorizedException('Invalid credentials');

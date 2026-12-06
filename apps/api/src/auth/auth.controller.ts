@@ -1,3 +1,4 @@
+import { Throttle } from '@nestjs/throttler';
 import {
   Controller,
   Post,
@@ -10,16 +11,8 @@ import {
   UnauthorizedException,
   ForbiddenException,
 } from '@nestjs/common';
-import {
-  ApiTags,
-  ApiBearerAuth,
-  ApiOperation,
-} from '@nestjs/swagger';
-import type {
-  Request,
-  Response,
-  CookieOptions,
-} from 'express';
+import { ApiTags, ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
+import type { Request, Response, CookieOptions } from 'express';
 
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
@@ -43,10 +36,7 @@ export class AuthController {
     };
   }
 
-  private setRefreshCookie(
-    response: Response,
-    token: string,
-  ) {
+  private setRefreshCookie(response: Response, token: string) {
     response.cookie(COOKIE_NAME, token, {
       ...this.cookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000,
@@ -55,14 +45,14 @@ export class AuthController {
 
   private checkOrigin(request: Request) {
     const origin = request.headers.origin;
-    const allowed =
-      process.env.FRONTEND_URL ?? 'http://localhost:3000';
+    const allowed = process.env.FRONTEND_URL ?? 'http://localhost:3000';
 
     if (origin && origin !== allowed) {
       throw new ForbiddenException('Invalid request origin');
     }
   }
 
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('register')
   @ApiOperation({ summary: 'Register a new user' })
   async register(
@@ -72,14 +62,14 @@ export class AuthController {
   ) {
     this.checkOrigin(request);
 
-    const { refreshToken, ...result } =
-      await this.auth.register(dto);
+    const { refreshToken, ...result } = await this.auth.register(dto);
 
     this.setRefreshCookie(response, refreshToken);
 
     return result;
   }
 
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post('login')
   @HttpCode(200)
   @ApiOperation({ summary: 'Login to MovieMatch' })
@@ -90,14 +80,14 @@ export class AuthController {
   ) {
     this.checkOrigin(request);
 
-    const { refreshToken, ...result } =
-      await this.auth.login(dto);
+    const { refreshToken, ...result } = await this.auth.login(dto);
 
     this.setRefreshCookie(response, refreshToken);
 
     return result;
   }
 
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @Post('refresh')
   @HttpCode(200)
   @ApiOperation({ summary: 'Refresh access token' })
@@ -113,8 +103,7 @@ export class AuthController {
       throw new UnauthorizedException('Refresh token missing');
     }
 
-    const { refreshToken, ...result } =
-      await this.auth.refresh(token);
+    const { refreshToken, ...result } = await this.auth.refresh(token);
 
     this.setRefreshCookie(response, refreshToken);
 
@@ -132,14 +121,9 @@ export class AuthController {
 
     const token = request.cookies?.[COOKIE_NAME];
 
-    await this.auth.logout(
-      typeof token === 'string' ? token : undefined,
-    );
+    await this.auth.logout(typeof token === 'string' ? token : undefined);
 
-    response.clearCookie(
-      COOKIE_NAME,
-      this.cookieOptions(),
-    );
+    response.clearCookie(COOKIE_NAME, this.cookieOptions());
 
     return { success: true };
   }
