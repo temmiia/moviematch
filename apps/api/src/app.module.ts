@@ -1,3 +1,4 @@
+import { SwipesModule } from './swipes/swipes.module.js';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 
@@ -18,6 +19,7 @@ import { MoviesModule } from './movies/movies.module.js';
     AuthModule,
     RedisModule,
     MoviesModule,
+    SwipesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
