@@ -1,7 +1,9 @@
-﻿packages:
+packages:
   - "apps/*"
   - "packages/*"
 allowBuilds:
+  unrs-resolver: false
+  sharp: false
   "@prisma/engines": true
   "@scarf/scarf": false
   argon2: true
