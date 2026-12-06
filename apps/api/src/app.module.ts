@@ -1,3 +1,4 @@
+import { MatchingModule } from './matching/matching.module.js';
 import { RoomsModule } from './rooms/rooms.module.js';
 import { WatchlistModule } from './watchlist/watchlist.module.js';
 import { SwipesModule } from './swipes/swipes.module.js';
@@ -24,6 +25,7 @@ import { MoviesModule } from './movies/movies.module.js';
     SwipesModule,
     WatchlistModule,
     RoomsModule,
+    MatchingModule,
   ],
   controllers: [AppController],
   providers: [AppService],
