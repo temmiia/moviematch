@@ -19,7 +19,7 @@ import { authApi } from '@/lib/auth-api';
 
 const navigation = [
   { href: '/discover', label: 'Discover', icon: Compass, ready: true },
-  { href: '/swipe', label: 'Swipe', icon: Layers, ready: false },
+  { href: '/swipe', label: 'Swipe', icon: Layers, ready: true },
   { href: '/watchlist', label: 'Watchlist', icon: Bookmark, ready: false },
   { href: '/rooms', label: 'Rooms', icon: Users, ready: false },
   { href: '/profile', label: 'Profile', icon: BarChart3, ready: false },
