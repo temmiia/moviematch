@@ -88,7 +88,7 @@ export function AuthForm({
           : `Welcome back, ${session.user.username}!`,
       );
 
-      router.replace('/');
+      router.replace('/discover');
     } catch (error) {
       const message = error instanceof Error
         ? error.message

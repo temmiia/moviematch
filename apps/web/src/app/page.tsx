@@ -112,7 +112,7 @@ export default function Home() {
 
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
-                  href={user ? '#trending' : '/register'}
+                  href={user ? '/discover' : '/register'}
                   className="inline-flex items-center gap-3 rounded-xl bg-violet-600 px-7 py-4 font-semibold shadow-xl shadow-violet-600/20 transition hover:bg-violet-500"
                 >
                   {user ? 'Explore movies' : 'Start matching'}

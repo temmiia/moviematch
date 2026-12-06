@@ -49,7 +49,7 @@ export function Navbar() {
             {user ? (
               <>
                 <span className="hidden text-sm font-medium text-zinc-300 sm:block">
-                  {user.username}
+                  <Link href="/discover" className="hover:text-violet-400">{user.username}</Link>
                 </span>
 
                 <div className="flex size-9 items-center justify-center rounded-full bg-violet-500/20 font-bold text-violet-300">
