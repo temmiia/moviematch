@@ -24,7 +24,7 @@ Discover movies, swipe your favorites, and find the perfect movie to watch with 
 
 ![Unit Tests](https://img.shields.io/badge/Unit_tests-148-22C55E?style=flat-square)
 ![Playwright](https://img.shields.io/badge/E2E_scenarios-17-8B5CF6?style=flat-square)
-![Version](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.0.0-8B5CF6?style=flat-square)
 
 [Overview](#overview) |
 [Screenshots](#screenshots) |
