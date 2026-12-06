@@ -1,3 +1,4 @@
+import { RoomsModule } from './rooms/rooms.module.js';
 import { WatchlistModule } from './watchlist/watchlist.module.js';
 import { SwipesModule } from './swipes/swipes.module.js';
 import { Module } from '@nestjs/common';
@@ -22,6 +23,7 @@ import { MoviesModule } from './movies/movies.module.js';
     MoviesModule,
     SwipesModule,
     WatchlistModule,
+    RoomsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
